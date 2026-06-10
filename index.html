@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>I'm So Sorry 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   RESET & ROOT VARIABLES
+============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --grad-start: #FF6B9D;
+  --grad-mid1:  #C44B97;
+  --grad-mid2:  #8B3098;
+  --grad-end:   #5A2D82;
+  --glass-bg:   rgba(255,255,255,0.11);
+  --glass-brd:  rgba(255,255,255,0.22);
+  --white:      #FFFFFF;
+  --text-main:  rgba(255,255,255,0.95);
+  --text-soft:  rgba(255,255,255,0.78);
+  --btn-pink:   linear-gradient(135deg,#FF69B4,#FF1493);
+  --btn-gold:   linear-gradient(135deg,#FFD700,#FF8C00);
+  --shadow-btn: 0 6px 24px rgba(255,20,147,0.45);
+  --shadow-card:0 8px 40px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(160deg, var(--grad-start) 0%, var(--grad-mid1) 30%, var(--grad-mid2) 65%, var(--grad-end) 100%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* ============================================
+   FLOATING HEARTS LAYER
+============================================ */
+#hearts-bg {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+
+.fheart {
+  position: absolute;
+  bottom: -60px;
+  animation: riseUp linear infinite;
+  opacity: 0;
+  will-change: transform;
+}
+
+@keyframes riseUp {
+  0%   { transform: translateY(0)    rotate(0deg)   scale(0.7); opacity: 0; }
+  8%   { opacity: 0.65; }
+  85%  { opacity: 0.25; }
+  100% { transform: translateY(-115vh) rotate(360deg) scale(1.3); opacity: 0; }
+}
+
+/* ============================================
+   PROGRESS DOTS
+============================================ */
+#progress {
+  position: fixed; top: 18px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 9px; z-index: 120;
+}
+
+.pdot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  border: 1.5px solid rgba(255,255,255,0.45);
+  transition: all 0.45s cubic-bezier(.34,1.56,.64,1);
+}
+.pdot.on {
+  background: #FFFFFF;
+  width: 26px; border-radius: 5px;
+  box-shadow: 0 0 12px rgba(255,255,255,0.65);
+}
+
+/* ============================================
+   MUSIC BUTTON
+============================================ */
+#music-btn {
+  position: fixed; top: 13px; right: 18px; z-index: 120;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.14);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+#music-btn:active { transform: scale(0.88); }
+
+/* ============================================
+   CONFETTI CANVAS
+============================================ */
+#conf { position: fixed; inset: 0; pointer-events: none; z-index: 300; display: none; }
+
+/* ============================================
+   SLIDE SYSTEM
+============================================ */
+#stage { position: relative; width: 100%; height: 100dvh; z-index: 1; }
+
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 64px 22px 28px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform, opacity;
+}
+.slide.active   { opacity: 1; pointer-events: all; transform: translateX(0) scale(1); }
+.slide.to-left  { opacity: 0; transform: translateX(-55px) scale(0.96); }
+.slide.to-right { opacity: 0; transform: translateX( 55px) scale(0.96); }
+
+/* ============================================
+   ILLUSTRATION CONTAINERS
+============================================ */
+.illus { flex-shrink: 0; margin-bottom: 18px; }
+
+/* Page-1 broken heart */
+.bh-wrap { animation: sadPulse 2.8s ease-in-out infinite; filter: drop-shadow(0 4px 22px rgba(255,50,100,0.65)); }
+@keyframes sadPulse {
+  0%,100%{ transform: scale(1)   rotate(-4deg); }
+  35%    { transform: scale(1.06) rotate(-4deg); }
+  55%    { transform: scale(0.97) rotate(-4deg); }
+  70%    { transform: scale(1.04) rotate(-4deg); }
+}
+.tear { animation: drip 2.2s ease-in infinite; }
+.tear:nth-of-type(2){ animation-delay:.75s; }
+.tear:nth-of-type(3){ animation-delay:1.5s; }
+@keyframes drip {
+  0%  { transform:translateY(0);  opacity:1; }
+  100%{ transform:translateY(32px); opacity:0; }
+}
+
+/* Page-2 kawaii bear */
+.bear-wrap { animation: sway 3.2s ease-in-out infinite; }
+@keyframes sway { 0%,100%{ transform:rotate(-6deg); } 50%{ transform:rotate(6deg); } }
+.eye-drip { animation: eyeDrip 2.8s ease-in-out infinite; transform-origin: top center; }
+.eye-drip:nth-of-type(2){ animation-delay:0.9s; }
+@keyframes eyeDrip {
+  0%,65%{ transform:scaleY(0.05); opacity:0; }
+  80%   { transform:scaleY(1) translateY(4px); opacity:1; }
+  100%  { transform:scaleY(1) translateY(18px); opacity:0; }
+}
+
+/* Page-3 healing heart */
+.heal-wrap { animation: glowPulse 2s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255,182,193,0.85)); }
+@keyframes glowPulse {
+  0%,100%{ transform:scale(1);    filter:drop-shadow(0 0 14px rgba(255,182,193,0.8)); }
+  50%    { transform:scale(1.09); filter:drop-shadow(0 0 32px rgba(255,105,180,1));   }
+}
+.spk { animation: sparkle 1.6s ease-in-out infinite; }
+.spk:nth-of-type(2){ animation-delay:.35s; }
+.spk:nth-of-type(3){ animation-delay:.7s;  }
+.spk:nth-of-type(4){ animation-delay:1.05s;}
+@keyframes sparkle { 0%,100%{ opacity:0; transform:scale(0) rotate(0); } 50%{ opacity:1; transform:scale(1) rotate(20deg); } }
+
+/* Page-4 letter heart */
+.lh-wrap { animation: heartBeat 1.3s ease-in-out infinite; filter: drop-shadow(0 4px 18px rgba(255,20,147,0.75)); }
+@keyframes heartBeat {
+  0%,100%{ transform:scale(1);    }
+  14%    { transform:scale(1.18); }
+  28%    { transform:scale(1);    }
+  42%    { transform:scale(1.12); }
+  56%    { transform:scale(1);    }
+}
+
+/* ============================================
+   GLASS CARD
+============================================ */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid var(--glass-brd);
+  border-radius: 26px;
+  padding: 26px 22px;
+  width: 100%; max-width: 420px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 22px;
+}
+
+/* ============================================
+   TYPOGRAPHY
+============================================ */
+.heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(26px, 7.5vw, 38px);
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 14px;
+  line-height: 1.25;
+  text-shadow: 0 2px 18px rgba(255,105,180,0.85);
+  min-height: 1.3em;
+  word-break: break-word;
+}
+
+.body-txt {
+  font-size: clamp(13px, 3.7vw, 14.5px);
+  color: var(--text-soft);
+  text-align: center;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* Typewriter cursor */
+.caret {
+  display: inline-block; width: 2px; height: .85em;
+  background: rgba(255,255,255,0.8);
+  vertical-align: middle; margin-left: 2px;
+  animation: blink .8s step-end infinite;
+}
+@keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+
+/* ============================================
+   BUTTONS
+============================================ */
+.btn-row {
+  display: flex; gap: 12px;
+  width: 100%; max-width: 420px; justify-content: center;
+}
+
+.btn {
+  flex: 1; max-width: 185px;
+  padding: 15px 18px;
+  border: none; border-radius: 50px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; letter-spacing: .2px;
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s;
+}
+.btn:active { transform: scale(0.91) !important; }
+
+.btn-next { background: var(--btn-pink); color: #fff; box-shadow: var(--shadow-btn); }
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,20,147,0.55); }
+
+.btn-back {
+  background: rgba(255,255,255,0.15);
+  color: #fff; border: 1.5px solid rgba(255,255,255,0.32);
+  backdrop-filter: blur(10px);
+}
+.btn-back:hover { background: rgba(255,255,255,0.23); transform: translateY(-2px); }
+
+.btn-forgive {
+  background: var(--btn-gold); color: #fff;
+  box-shadow: 0 6px 22px rgba(255,140,0,0.48);
+  width: 100%; max-width: 100%; flex: unset;
+  font-size: 16px; padding: 16px 22px;
+}
+.btn-forgive:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,140,0,0.55); }
+
+/* ============================================
+   SLIDE 4 SPECIAL LAYOUT
+============================================ */
+#s4 {
+  justify-content: flex-start;
+  padding-top: 56px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#s4 .illus { margin-bottom: 10px; }
+#s4 .heading { margin-bottom: 14px; font-size: clamp(22px, 6.5vw, 32px); }
+
+.letter-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid var(--glass-brd);
+  border-radius: 22px;
+  padding: 22px 20px;
+  width: 100%; max-width: 420px;
+  box-shadow: var(--shadow-card);
+  max-height: 40vh;
+  overflow-y: auto;
+  margin-bottom: 18px;
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.25) transparent;
+}
+.letter-card::-webkit-scrollbar { width: 3px; }
+.letter-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
+
+.l-salut {
+  font-family: 'Dancing Script', cursive;
+  font-size: 19px; font-weight: 600;
+  color: #FFD5EA; margin-bottom: 10px;
+}
+.l-body { font-size: 12.5px; color: var(--text-soft); line-height: 1.85; }
+.l-body p { margin-bottom: 9px; }
+.l-sign {
+  font-family: 'Dancing Script', cursive;
+  font-size: 19px; font-weight: 600;
+  color: #FFD5EA; text-align: right; margin-top: 12px;
+}
+
+#s4 .btn-row { flex-direction: column; align-items: center; gap: 10px; }
+#s4 .btn-row .btn-back { max-width: 185px; }
+
+/* ============================================
+   FORGIVE MODAL
+============================================ */
+#foverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.52);
+  z-index: 400;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .38s ease;
+}
+#foverlay.show { opacity: 1; pointer-events: all; }
+
+.fmodal {
+  background: linear-gradient(150deg, rgba(255,105,180,0.92), rgba(180,0,100,0.88));
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 2px solid rgba(255,255,255,0.28);
+  border-radius: 28px;
+  padding: 36px 26px;
+  text-align: center;
+  transform: scale(0.75);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.38);
+  width: 100%; max-width: 340px;
+}
+#foverlay.show .fmodal { transform: scale(1); }
+
+.fmodal-emoji { font-size: 58px; display: block; margin-bottom: 14px; animation: popIn .6s ease-out; }
+@keyframes popIn { 0%{ transform:scale(0) rotate(-15deg); } 60%{ transform:scale(1.18) rotate(5deg); } 100%{ transform:scale(1) rotate(0); } }
+.fmodal h2 { font-family:'Dancing Script',cursive; font-size:30px; color:#fff; margin-bottom:10px; }
+.fmodal p  { color:rgba(255,255,255,0.9); font-size:14px; line-height:1.65; margin-bottom:22px; }
+.btn-close {
+  background:#fff; color:#C71585;
+  border:none; border-radius:50px;
+  padding:13px 32px;
+  font-size:15px; font-weight:700;
+  font-family:'Nunito',sans-serif;
+  cursor:pointer; transition:transform .2s;
+}
+.btn-close:active { transform:scale(0.93); }
+
+/* ============================================
+   MOBILE SAFE-AREA SUPPORT
+============================================ */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .slide { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, .fheart, .bh-wrap, .bear-wrap, .heal-wrap, .lh-wrap { animation-duration: 0.001ms !important; }
+  .slide { transition: opacity 0.2s ease !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ─── FLOATING HEARTS ─── -->
+<div id="hearts-bg"></div>
+
+<!-- ─── PROGRESS DOTS ─── -->
+<div id="progress">
+  <div class="pdot on" id="d1"></div>
+  <div class="pdot"    id="d2"></div>
+  <div class="pdot"    id="d3"></div>
+  <div class="pdot"    id="d4"></div>
+</div>
+
+<!-- ─── MUSIC TOGGLE ─── -->
+<button id="music-btn" onclick="toggleMusic()" title="Toggle music" aria-label="Toggle background music">🎵</button>
+
+<!-- ─── CONFETTI CANVAS ─── -->
+<canvas id="conf"></canvas>
+
+<!-- ──────────────────────────────────────────
+     SLIDE STAGE
+────────────────────────────────────────────── -->
+<div id="stage">
+
+  <!-- ═══════════ SLIDE 1 ═══════════ -->
+  <div class="slide active" id="s1">
+
+    <!-- Broken Heart Illustration -->
+    <div class="illus">
+      <svg class="bh-wrap" width="155" height="148" viewBox="0 0 155 148" aria-hidden="true">
+        <!-- Outer glow ring -->
+        <ellipse cx="77" cy="76" rx="68" ry="62" fill="rgba(255,80,120,0.12)"/>
+        <!-- Left half -->
+        <path d="M77,132 C73,127 22,88 12,60 C3,36 14,14 34,12 C50,10 64,22 75,42 C76,44 77,46 77,48"
+              fill="#E8305A" stroke="rgba(255,200,220,0.25)" stroke-width="1"/>
+        <!-- Right half -->
+        <path d="M77,132 C81,127 132,88 142,60 C151,36 140,14 120,12 C104,10 90,22 79,42 C78,44 77,46 77,48"
+              fill="#FF5070" stroke="rgba(255,200,220,0.25)" stroke-width="1"/>
+        <!-- White sheen left -->
+        <path d="M30,18 C22,24 16,36 18,50" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round"/>
+        <!-- Crack -->
+        <polyline points="77,48 70,72 84,90 73,132"
+                  fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Tear drops -->
+        <ellipse class="tear" cx="52"  cy="100" rx="4"   ry="6.5" fill="rgba(160,224,255,0.85)"/>
+        <ellipse class="tear" cx="104" cy="92"  rx="3.5" ry="5.5" fill="rgba(160,224,255,0.80)"/>
+        <ellipse class="tear" cx="73"  cy="138" rx="3"   ry="5"   fill="rgba(160,224,255,0.70)"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h1 class="heading" id="h1"><span id="hw1"></span><span class="caret" id="hc1"></span></h1>
+      <p class="body-txt">
+        I know my words and actions hurt you deeply, and I hate myself for causing you pain.
+        You mean the absolute world to me, and watching you hurt because of me is something
+        I can never forgive myself for. I am truly, deeply sorry. 💔
+      </p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-next" onclick="go(2,'fwd')">Next &rarr;</button>
+    </div>
+  </div><!-- /s1 -->
+
+
+  <!-- ═══════════ SLIDE 2 ═══════════ -->
+  <div class="slide" id="s2">
+
+    <!-- Kawaii Bear -->
+    <div class="illus">
+      <svg class="bear-wrap" width="158" height="155" viewBox="0 0 158 155" aria-hidden="true">
+        <!-- Glow -->
+        <ellipse cx="79" cy="94" rx="60" ry="52" fill="rgba(255,182,193,0.1)"/>
+        <!-- Ears -->
+        <circle cx="33" cy="44" r="23" fill="#C48B62"/>
+        <circle cx="125" cy="44" r="23" fill="#C48B62"/>
+        <circle cx="33" cy="44" r="14" fill="#DFA87D"/>
+        <circle cx="125" cy="44" r="14" fill="#DFA87D"/>
+        <!-- Head -->
+        <circle cx="79" cy="90" r="54" fill="#CE8E5E"/>
+        <!-- Inner face -->
+        <ellipse cx="79" cy="98" rx="36" ry="32" fill="#D9A070"/>
+        <!-- Blush cheeks -->
+        <ellipse cx="48" cy="100" rx="14" ry="9"  fill="rgba(255,140,140,0.45)"/>
+        <ellipse cx="110" cy="100" rx="14" ry="9" fill="rgba(255,140,140,0.45)"/>
+        <!-- Left eye -->
+        <ellipse cx="60" cy="82" rx="9.5" ry="10.5" fill="#fff"/>
+        <ellipse cx="60" cy="84" rx="6.5" ry="7.5"  fill="#1F0E06"/>
+        <circle  cx="63" cy="80" r="2.5"            fill="#fff"/>
+        <!-- Left tear -->
+        <ellipse class="eye-drip" cx="53" cy="93" rx="3" ry="6" fill="rgba(160,225,255,0.9)"/>
+        <!-- Right eye -->
+        <ellipse cx="98" cy="82" rx="9.5" ry="10.5" fill="#fff"/>
+        <ellipse cx="98" cy="84" rx="6.5" ry="7.5"  fill="#1F0E06"/>
+        <circle  cx="101" cy="80" r="2.5"            fill="#fff"/>
+        <!-- Right tear -->
+        <ellipse class="eye-drip" cx="105" cy="93" rx="3" ry="6" fill="rgba(160,225,255,0.9)"/>
+        <!-- Nose -->
+        <ellipse cx="79" cy="97" rx="8" ry="5" fill="#A06040"/>
+        <!-- Sad mouth -->
+        <path d="M64,108 Q79,101 94,108" fill="none" stroke="#6A3820" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Stars -->
+        <text x="14"  y="32" font-size="15" fill="rgba(255,235,100,0.75)">✦</text>
+        <text x="120" y="26" font-size="11" fill="rgba(255,235,100,0.65)">✦</text>
+        <text x="72"  y="16" font-size="9"  fill="rgba(255,235,100,0.55)">✦</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h1 class="heading" id="h2"><span id="hw2"></span><span class="caret" id="hc2"></span></h1>
+      <p class="body-txt">
+        Every moment without you feels hollow and wrong. I keep reaching for my phone to text you,
+        then I remember what I did. Your laugh, your warmth, your presence — I miss every single
+        thing about you. This silence is the loudest punishment I've ever known. 🥺
+      </p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="go(1,'bwd')">&larr; Back</button>
+      <button class="btn btn-next" onclick="go(3,'fwd')">Next &rarr;</button>
+    </div>
+  </div><!-- /s2 -->
+
+
+  <!-- ═══════════ SLIDE 3 ═══════════ -->
+  <div class="slide" id="s3">
+
+    <!-- Healing Heart + Band-aid -->
+    <div class="illus">
+      <svg class="heal-wrap" width="160" height="152" viewBox="0 0 160 152" aria-hidden="true">
+        <!-- Glow -->
+        <ellipse cx="80" cy="76" rx="70" ry="64" fill="rgba(255,150,200,0.12)"/>
+        <!-- Main heart -->
+        <path d="M80,136 C76,131 14,90 9,56 C3,28 20,8 42,8 C57,8 70,18 80,36 C90,18 103,8 118,8 C140,8 157,28 151,56 C146,90 84,131 80,136Z"
+              fill="#FF5488"/>
+        <!-- Highlight heart inner -->
+        <path d="M80,118 C77,113 32,82 28,58 C24,40 35,24 50,24 C60,24 69,30 80,46 C91,30 100,24 110,24 C125,24 136,40 132,58 C128,82 83,113 80,118Z"
+              fill="#FF78A8"/>
+        <!-- Top sheen -->
+        <path d="M28,18 C20,26 15,40 18,56" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Band-aid body -->
+        <rect x="47" y="60" width="66" height="22" rx="11" fill="rgba(255,240,205,0.92)" transform="rotate(-15,80,71)"/>
+        <!-- Band-aid left tab -->
+        <rect x="45" y="58" width="9"  height="30" rx="4.5" fill="rgba(255,222,180,0.88)" transform="rotate(-15,49.5,73)"/>
+        <!-- Band-aid right tab -->
+        <rect x="106" y="58" width="9" height="30" rx="4.5" fill="rgba(255,222,180,0.88)" transform="rotate(-15,110.5,73)"/>
+        <!-- Band-aid dots -->
+        <circle cx="79" cy="68" r="2.2" fill="rgba(255,170,170,0.55)" transform="rotate(-15,80,71)"/>
+        <circle cx="79" cy="74" r="2.2" fill="rgba(255,170,170,0.55)" transform="rotate(-15,80,71)"/>
+        <!-- Sparkles at corners -->
+        <text class="spk" x="8"   y="44"  font-size="18">✨</text>
+        <text class="spk" x="127" y="30"  font-size="14">✨</text>
+        <text class="spk" x="5"   y="90"  font-size="12">✨</text>
+        <text class="spk" x="132" y="88"  font-size="16">✨</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h1 class="heading" id="h3"><span id="hw3"></span><span class="caret" id="hc3"></span></h1>
+      <p class="body-txt">
+        I know "sorry" isn't enough, and forgiveness has to be earned, not demanded.
+        But please know I am willing to do absolutely everything to make things right.
+        You deserve all the love in the world — and I want to be the one to give it to you. ❤️
+      </p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" onclick="go(2,'bwd')">&larr; Back</button>
+      <button class="btn btn-next" onclick="go(4,'fwd')">Next &rarr;</button>
+    </div>
+  </div><!-- /s3 -->
+
+
+  <!-- ═══════════ SLIDE 4 ═══════════ -->
+  <div class="slide" id="s4">
+
+    <!-- Beating Heart with letter icon -->
+    <div class="illus">
+      <svg class="lh-wrap" width="128" height="120" viewBox="0 0 128 120" aria-hidden="true">
+        <ellipse cx="64" cy="62" rx="58" ry="54" fill="rgba(255,20,147,0.12)"/>
+        <path d="M64,112 C60,107 6,70 3,43 C0,20 14,2 36,2 C50,2 61,12 64,28 C67,12 78,2 92,2 C114,2 128,20 125,43 C122,70 68,107 64,112Z"
+              fill="#E8105A"/>
+        <path d="M64,96 C61,91 22,66 20,46 C18,30 28,18 42,18 C51,18 59,24 64,35 C69,24 77,18 86,18 C100,18 110,30 108,46 C106,66 67,91 64,96Z"
+              fill="#FF5080"/>
+        <!-- Letter icon -->
+        <text x="42" y="67" font-size="26" fill="rgba(255,255,255,0.9)">💌</text>
+      </svg>
+    </div>
+
+    <h1 class="heading" id="h4"><span id="hw4"></span><span class="caret" id="hc4"></span></h1>
+
+    <!-- Letter Card -->
+    <div class="letter-card">
+      <p class="l-salut">My Dearest Love,</p>
+      <div class="l-body">
+        <p>I've been sitting here trying to find the right words, but there are no perfect words for the imperfect thing I did. What I know for certain is this — hurting you was the biggest mistake I have ever made in my life.</p>
+        <p>You have given me so much love, so much patience, so much of yourself. And in a moment of selfishness, I took that for granted. I am so deeply, unbearably sorry. You didn't deserve any of it.</p>
+        <p>I think about you constantly. The way your eyes light up when you smile. The warmth of your presence in a room. The sound of your voice saying my name. Every single part of you is irreplaceable.</p>
+        <p>I don't expect you to forgive me right away — I know forgiveness is earned, not asked for. But please know I will spend every day from this moment forward trying to be worthy of the love you so freely gave me.</p>
+        <p>You are the person I want beside me through everything — every storm and every sunrise. Please don't give up on what we have. I promise with everything I am — I won't either.</p>
+        <p>All my love, now and always. 💕</p>
+      </div>
+      <p class="l-sign">Forever Yours 🌹</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-forgive" onclick="showForgive()">💝 Forgive Me?</button>
+      <button class="btn btn-back" onclick="go(3,'bwd')">&larr; Back</button>
+    </div>
+  </div><!-- /s4 -->
+
+</div><!-- #stage -->
+
+
+<!-- ─── FORGIVE MODAL ─── -->
+<div id="foverlay" onclick="closeForgive(event)">
+  <div class="fmodal">
+    <span class="fmodal-emoji">🥰</span>
+    <h2>Thank You!! 💕</h2>
+    <p>You have no idea how much this means to me. I promise to love you better, protect your heart, and cherish every single moment with you — for the rest of my life. ❤️✨</p>
+    <button class="btn-close" onclick="closeForgive()">Close with Love 💗</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ─── STATE ─── */
+let cur = 1;
+let musicOn = false;
+let audioCtx = null;
+let musicScheduleTimeout = null;
+let musicGain = null;
+
+/* ─── SLIDE HEADINGS ─── */
+const HEADS = {
+  1: "I Know I Hurt You 💔",
+  2: "I Miss You So Much 🥺",
+  3: "Please Forgive Me ❤️",
+  4: "A Letter From My Heart 💌"
+};
+
+/* ════════════════════════════════
+   FLOATING HEARTS
+════════════════════════════════ */
+(function spawnHearts() {
+  const bg = document.getElementById('hearts-bg');
+  const glyphs = ['❤️','🩷','💕','💗','💓','💖','🌸','✨','💫','🫀'];
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('span');
+    el.className = 'fheart';
+    el.textContent = glyphs[i % glyphs.length];
+    el.style.cssText = `
+      left: ${Math.random() * 100}%;
+      font-size: ${Math.random() * 14 + 11}px;
+      animation-duration: ${Math.random() * 10 + 9}s;
+      animation-delay: ${Math.random() * 9}s;
+    `;
+    bg.appendChild(el);
+  }
+})();
+
+/* ════════════════════════════════
+   TYPEWRITER
+════════════════════════════════ */
+function typeWrite(targetEl, caretEl, text, speed) {
+  targetEl.textContent = '';
+  caretEl.style.display = 'inline-block';
+  let i = 0;
+  // Use spread to handle emoji properly
+  const chars = [...text];
+  return new Promise(res => {
+    const iv = setInterval(() => {
+      if (i < chars.length) {
+        targetEl.textContent += chars[i++];
+      } else {
+        clearInterval(iv);
+        setTimeout(() => { caretEl.style.display = 'none'; }, 1400);
+        res();
+      }
+    }, speed);
+  });
+}
+
+function startType(n) {
+  setTimeout(() => {
+    const tw = document.getElementById('hw' + n);
+    const tc = document.getElementById('hc' + n);
+    if (tw && tc) typeWrite(tw, tc, HEADS[n], 55);
+  }, 220);
+}
+
+/* ════════════════════════════════
+   PROGRESS DOTS
+════════════════════════════════ */
+function updateDots(n) {
+  [1,2,3,4].forEach(i => {
+    document.getElementById('d'+i).classList.toggle('on', i === n);
+  });
+}
+
+/* ════════════════════════════════
+   SLIDE NAVIGATION
+════════════════════════════════ */
+function go(n, dir) {
+  if (n === cur) return;
+  const oldEl = document.getElementById('s' + cur);
+  const newEl = document.getElementById('s' + n);
+
+  // Exit old slide
+  oldEl.classList.remove('active');
+  oldEl.classList.add(dir === 'fwd' ? 'to-left' : 'to-right');
+
+  // Position new slide off-screen instantly (no transition)
+  newEl.style.transition = 'none';
+  newEl.classList.remove('to-left','to-right','active');
+  newEl.classList.add(dir === 'fwd' ? 'to-right' : 'to-left');
+  newEl.offsetHeight; // force reflow
+
+  // Animate new slide in
+  newEl.style.transition = '';
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      newEl.classList.remove('to-left','to-right');
+      newEl.classList.add('active');
+    });
+  });
+
+  // Clean up old slide after animation
+  setTimeout(() => {
+    oldEl.classList.remove('to-left','to-right');
+  }, 600);
+
+  cur = n;
+  updateDots(n);
+  startType(n);
+
+  if (n === 4) setTimeout(confetti, 500);
+}
+
+/* ════════════════════════════════
+   CONFETTI
+════════════════════════════════ */
+function confetti() {
+  const cvs = document.getElementById('conf');
+  cvs.style.display = 'block';
+  cvs.width  = window.innerWidth;
+  cvs.height = window.innerHeight;
+  const ctx = cvs.getContext('2d');
+
+  const COLORS  = ['#FF69B4','#FF1493','#FFB6C1','#FF6B9D','#FFD700','#FF8C00','#C71585','#FFC0CB','#FF85C0'];
+  const EMOJIS  = ['❤️','💕','🌸','✨','💗','🩷'];
+  const pieces  = [];
+
+  for (let i = 0; i < 110; i++) {
+    pieces.push({
+      x:  Math.random() * cvs.width,
+      y:  -Math.random() * 80,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: Math.random() * 3 + 1.8,
+      sz: Math.random() * 10 + 5,
+      col: COLORS[Math.floor(Math.random() * COLORS.length)],
+      emoji: Math.random() > 0.55 ? EMOJIS[Math.floor(Math.random() * EMOJIS.length)] : null,
+      rot: Math.random() * 360,
+      rs:  (Math.random() - 0.5) * 9,
+      op:  1,
+      shape: Math.random() > 0.45 ? 'rect' : 'circle'
+    });
+  }
+
+  let f = 0;
+  (function draw() {
+    if (f > 210) { ctx.clearRect(0,0,cvs.width,cvs.height); cvs.style.display = 'none'; return; }
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    pieces.forEach(p => {
+      p.x  += p.vx;
+      p.y  += p.vy;
+      p.vy += 0.055;
+      p.rot += p.rs;
+      if (f > 130) p.op = Math.max(0, p.op - 0.013);
+      ctx.save();
+      ctx.globalAlpha = p.op;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      if (p.emoji) {
+        ctx.font = `${p.sz * 2.2}px serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, 0, 0);
+      } else if (p.shape === 'rect') {
+        ctx.fillStyle = p.col;
+        ctx.fillRect(-p.sz/2, -p.sz/4, p.sz, p.sz/2);
+      } else {
+        ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(0, 0, p.sz/2, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    });
+    f++;
+    requestAnimationFrame(draw);
+  })();
+}
+
+/* ════════════════════════════════
+   MUSIC (Web Audio API)
+════════════════════════════════ */
+function toggleMusic() {
+  const btn = document.getElementById('music-btn');
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  if (musicOn) {
+    stopMusic();
+    btn.textContent = '🎵';
+    musicOn = false;
+  } else {
+    startMusic();
+    btn.textContent = '🔇';
+    musicOn = true;
+  }
+}
+
+function stopMusic() {
+  if (musicGain) { musicGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5); }
+  clearTimeout(musicScheduleTimeout);
+}
+
+function startMusic() {
+  musicGain = audioCtx.createGain();
+  musicGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  musicGain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 1);
+
+  // Add gentle reverb-like delay
+  const delay = audioCtx.createDelay(0.5);
+  delay.delayTime.value = 0.3;
+  const delayGain = audioCtx.createGain();
+  delayGain.gain.value = 0.22;
+  delay.connect(delayGain);
+  delayGain.connect(musicGain);
+  musicGain.connect(delay);
+  musicGain.connect(audioCtx.destination);
+
+  // Pentatonic melody (C, D, E, G, A)
+  const freqs = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+  const pattern = [0,2,4,7,4,2,0,2,1,3,5,7,5,3,4,6,7,6,4,2];
+
+  let t = audioCtx.currentTime + 0.2;
+  const step = 0.48;
+
+  function schedBatch() {
+    if (!musicOn) return;
+    for (let i = 0; i < pattern.length; i++) {
+      const osc = audioCtx.createOscillator();
+      const ng  = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freqs[pattern[i]];
+      ng.gain.setValueAtTime(0, t + i * step);
+      ng.gain.linearRampToValueAtTime(0.35, t + i * step + 0.04);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + i * step + step * 0.88);
+      osc.connect(ng); ng.connect(musicGain);
+      osc.start(t + i * step);
+      osc.stop(t + i * step + step);
+    }
+    t += pattern.length * step;
+    if (musicOn) {
+      musicScheduleTimeout = setTimeout(schedBatch, (pattern.length - 3) * step * 1000);
+    }
+  }
+  schedBatch();
+}
+
+/* ════════════════════════════════
+   FORGIVE MODAL
+════════════════════════════════ */
+function showForgive() {
+  document.getElementById('foverlay').classList.add('show');
+  confetti();
+}
+function closeForgive(e) {
+  if (!e || e.target === document.getElementById('foverlay') || e.target.classList.contains('btn-close')) {
+    document.getElementById('foverlay').classList.remove('show');
+  }
+}
+
+/* ════════════════════════════════
+   TOUCH SWIPE
+════════════════════════════════ */
+let sx = 0, sy = 0;
+document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = sx - e.changedTouches[0].clientX;
+  const dy = sy - e.changedTouches[0].clientY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 55) {
+    if (dx > 0 && cur < 4) go(cur + 1, 'fwd');
+    if (dx < 0 && cur > 1) go(cur - 1, 'bwd');
+  }
+}, {passive:true});
+
+/* ════════════════════════════════
+   KEYBOARD SUPPORT
+════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' && cur < 4) go(cur + 1, 'fwd');
+  if (e.key === 'ArrowLeft'  && cur > 1) go(cur - 1, 'bwd');
+});
+
+/* ════════════════════════════════
+   INIT
+════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => startType(1));
+</script>
+
+</body>
+</html>
